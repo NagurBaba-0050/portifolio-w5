@@ -13,11 +13,15 @@ import { cn } from '@/lib/utils'
 function CopyRow({ icon: Icon, label, value, href }: { icon: typeof Mail; label: string; value: string; href: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="glass flex items-center gap-3 rounded-xl p-3 pl-4">
+    <div className="glass group relative flex items-center gap-3 rounded-xl p-3 pl-4 transition-colors hover:border-primary/60 focus-within:border-primary/60">
       <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</span>
-        <a href={href} className="truncate text-sm hover:text-primary">
+        <a
+          href={href}
+          aria-label={`${label === 'Email' ? 'Send an email to' : 'Call'} ${value}`}
+          className="truncate text-sm outline-none transition-colors after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:text-primary"
+        >
           {value}
         </a>
       </div>
@@ -34,7 +38,7 @@ function CopyRow({ icon: Icon, label, value, href }: { icon: typeof Mail; label:
             toast.error('Copy failed — please copy manually')
           }
         }}
-        className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        className="relative z-10 flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
       >
         {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4" />}
       </button>
@@ -64,7 +68,7 @@ export function Contact() {
             <CopyRow icon={Mail} label="Email" value={person.email} href={`mailto:${person.email}`} />
           </RevealItem>
           <RevealItem>
-            <CopyRow icon={Phone} label="Phone" value={person.phone} href={`tel:${person.phone.replace(/-/g, '')}`} />
+            <CopyRow icon={Phone} label="Phone" value={person.phone} href={`tel:${person.phone.replace(/[^\d+]/g, '')}`} />
           </RevealItem>
           <RevealItem className="flex gap-3 pt-2">
             <Magnetic>
