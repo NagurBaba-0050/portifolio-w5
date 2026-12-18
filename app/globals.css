@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Light theme — "lab bench" paper */
+:root {
+  --background: #f3f6fa;
+  --foreground: #0a0f1c;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-foreground: #0a0f1c;
+  --popover: #ffffff;
+  --popover-foreground: #0a0f1c;
+  --primary: #0e7490;
+  --primary-foreground: #f3f6fa;
+  --secondary: #e4ebf3;
+  --secondary-foreground: #0a0f1c;
+  --muted: #e4ebf3;
+  --muted-foreground: #475569;
+  --accent: #047857;
+  --accent-foreground: #f3f6fa;
+  --warning: #b45309;
+  --destructive: #b91c1c;
+  --border: rgba(14, 116, 144, 0.18);
+  --input: rgba(14, 116, 144, 0.25);
+  --ring: #0e7490;
+  --grid: rgba(14, 116, 144, 0.07);
+  --glow: rgba(14, 116, 144, 0.14);
+  --radius: 1rem;
+}
+
+/* Dark theme — default, "oscilloscope at night" */
+.dark {
+  --background: #0a0f1c;
+  --foreground: #e6edf7;
+  --card: rgba(15, 23, 42, 0.55);
+  --card-foreground: #e6edf7;
+  --popover: #0e1526;
+  --popover-foreground: #e6edf7;
+  --primary: #22d3ee;
+  --primary-foreground: #0a0f1c;
+  --secondary: #131c30;
+  --secondary-foreground: #e6edf7;
+  --muted: #131c30;
+  --muted-foreground: #94a3b8;
+  --accent: #34d399;
+  --accent-foreground: #0a0f1c;
+  --warning: #f59e0b;
+  --destructive: #f87171;
+  --border: rgba(34, 211, 238, 0.14);
+  --input: rgba(34, 211, 238, 0.22);
+  --ring: #22d3ee;
+  --grid: rgba(34, 211, 238, 0.05);
+  --glow: rgba(34, 211, 238, 0.16);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-grid: var(--grid);
+  --color-glow: var(--glow);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer utilities {
+  /* Faint engineering grid with a PCB-trace overlay */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .glass {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .text-glow {
+    text-shadow: 0 0 24px var(--glow);
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+.bg-pcb {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%2322d3ee' stroke-opacity='0.07' stroke-width='1.5'%3E%3Cpath d='M0 40h60l20 20h60l20-20h80'/%3E%3Cpath d='M40 240v-60l20-20v-40'/%3E%3Cpath d='M240 160h-50l-30 30h-40'/%3E%3Cpath d='M180 0v50l-20 20v30'/%3E%3Ccircle cx='60' cy='120' r='4'/%3E%3Ccircle cx='160' cy='100' r='4'/%3E%3Ccircle cx='120' cy='190' r='4'/%3E%3Ccircle cx='80' cy='60' r='3'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+@keyframes flow {
+  to {
+    background-position: 24px 0;
+  }
+}
+@keyframes flow-y {
+  to {
+    background-position: 0 24px;
+  }
+}
+.flow-line {
+  background-image: repeating-linear-gradient(90deg, var(--primary) 0 8px, transparent 8px 16px);
+  background-size: 24px 2px;
+  animation: flow 0.8s linear infinite;
+  animation-play-state: paused;
+  opacity: 0.55;
+}
+.flow-line-y {
+  background-image: repeating-linear-gradient(180deg, var(--primary) 0 8px, transparent 8px 16px);
+  background-size: 2px 24px;
+  animation: flow-y 0.8s linear infinite;
+  animation-play-state: paused;
+  opacity: 0.55;
+}
+.group:hover .flow-line,
+.group:hover .flow-line-y,
+.group:focus-within .flow-line,
+.group:focus-within .flow-line-y {
+  animation-play-state: running;
+  opacity: 1;
+}
+
+@keyframes led-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--accent);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px var(--accent);
+  }
+}
+.led {
+  animation: led-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1s step-end infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-spin {
+  animation: ring-spin 18s linear infinite;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-custom {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
