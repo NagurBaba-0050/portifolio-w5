@@ -20,8 +20,8 @@ export const person = {
   github: 'https://github.com/NagurBaba-0050',
   githubUser: 'NagurBaba-0050',
   linkedin: 'https://www.linkedin.com/in/nagur-baba-5015672a1',
-  resume: '/resume/Elluru-Nagur-Baba-CV.pdf',
-  photo: '/images/profile.jpg',
+  resume: '/portifolio-w5/resume/Elluru-Nagur-Baba-CV.pdf',
+  photo: '/portifolio-w5/images/profile.jpg',
   status: 'Open to internships',
   roles: ['ECE Student', 'Embedded Systems Enthusiast', 'IoT & Robotics Builder', 'MATLAB Learner'],
 }
@@ -171,7 +171,7 @@ export const projects: Project[] = [
       },
     ],
     tags: ['Arduino Uno', 'Embedded C', 'DHT11', 'Soil Moisture Sensor', 'LDR', 'MQ Gas Sensors', 'LCD', 'Relay Module'],
-    cover: '/images/projects/greenhouse-prototype.jpg',
+    cover: '/portifolio-w5/images/projects/greenhouse-prototype.jpg',
     process: [
       { title: 'Phase 1 · Research', detail: 'Project estimation, research on required components and design, source code study.' },
       { title: 'Phase 2 · Build', detail: 'Assembled the Arduino with all sensors and actuators, customised and executed the code, configured the network.' },
@@ -184,12 +184,12 @@ export const projects: Project[] = [
     },
     circuits: [
       {
-        src: '/images/projects/gas-circuit-esp8266.jpg',
+        src: '/portifolio-w5/images/projects/gas-circuit-esp8266.jpg',
         alt: 'ESP8266 WiFi IoT board wired to MQ135, MQ2, MQ3 and MQ4 gas sensors, a pressure sensor and a temperature and humidity sensor',
         caption: 'ESP8266 WiFi IoT board · MQ135, MQ2, MQ3, MQ4 + pressure + temp/humidity',
       },
       {
-        src: '/images/projects/gas-circuit-arduino.png',
+        src: '/portifolio-w5/images/projects/gas-circuit-arduino.png',
         alt: 'Arduino Uno wired to MQ5, MQ6, MQ7, MQ8 and MQ9 gas sensors with an I2C LCD display',
         caption: 'Arduino Uno · MQ5–MQ9 gas sensors + I2C LCD',
       },
@@ -209,10 +209,10 @@ export const projects: Project[] = [
       'Modular setup ready for automated lighting, analytics and remote monitoring',
     ],
     gallery: [
-      { src: '/images/projects/greenhouse-prototype.jpg', alt: 'Final greenhouse prototype: Arduino Uno, sensors, relays, fan, water pump and LCD on a board' },
-      { src: '/images/projects/greenhouse-build.jpg', alt: 'Greenhouse system during wiring: Arduino Uno, breadboard, MQ sensors, soil moisture probe, DHT11 and relay' },
-      { src: '/images/projects/greenhouse-serial-1.jpg', alt: 'Arduino serial monitor showing gas, smoke, light, soil moisture, humidity 77% and temperature 31°C readings' },
-      { src: '/images/projects/greenhouse-serial-2.jpg', alt: 'Arduino serial monitor showing a second run with humidity 81% and temperature 31°C' },
+      { src: '/portifolio-w5/images/projects/greenhouse-prototype.jpg', alt: 'Final greenhouse prototype: Arduino Uno, sensors, relays, fan, water pump and LCD on a board' },
+      { src: '/portifolio-w5/images/projects/greenhouse-build.jpg', alt: 'Greenhouse system during wiring: Arduino Uno, breadboard, MQ sensors, soil moisture probe, DHT11 and relay' },
+      { src: '/portifolio-w5/images/projects/greenhouse-serial-1.jpg', alt: 'Arduino serial monitor showing gas, smoke, light, soil moisture, humidity 77% and temperature 31°C readings' },
+      { src: '/portifolio-w5/images/projects/greenhouse-serial-2.jpg', alt: 'Arduino serial monitor showing a second run with humidity 81% and temperature 31°C' },
     ],
   },
   {
@@ -244,7 +244,7 @@ export const projects: Project[] = [
       { title: 'Applications', items: ['Windows', 'Building facades', 'Solar panels'] },
     ],
     tags: ['Raspberry Pi', 'Python', 'Robotics', 'DC Motors', 'Obstacle Avoidance', 'Automation'],
-    cover: '/images/robot-1.png',
+    cover: '/portifolio-w5/images/robot-1.png',
     diagram: {
       inputs: ['Obstacle sensors', 'Fall / edge detection', 'Remote control'],
       core: 'Raspberry Pi',
@@ -258,7 +258,7 @@ export const projects: Project[] = [
       { title: 'Testing & Calibration', detail: 'Motor tuning, obstacle-avoidance tests and cleaning performance evaluation.' },
       { title: 'Refinement & Optimisation', detail: 'Iterative hardware/software improvements, code optimisation and a remote control & monitoring UI.' },
     ],
-    gallery: [{ src: '/images/robot-1.png', alt: 'Glass cleaning robot prototype attached to a glass pane' }],
+    gallery: [{ src: '/portifolio-w5/images/robot-1.png', alt: 'Glass cleaning robot prototype attached to a glass pane' }],
     videoUrl: '',
   },
   {
@@ -281,13 +281,13 @@ export const projects: Project[] = [
       },
     ],
     tags: ['Arduino Uno', 'Embedded C', 'PWM', 'DC Motor', 'Speed Sensor'],
-    cover: '/images/dc-motor-1.png',
+    cover: '/portifolio-w5/images/dc-motor-1.png',
     diagram: {
       inputs: ['Speed sensor (RPM)', 'Speed level select'],
       core: 'Arduino Uno',
       outputs: ['PWM → Motor driver', 'DC motor', 'Serial monitor'],
     },
-    gallery: [{ src: '/images/dc-motor-1.png', alt: 'Arduino Uno with motor driver, DC motor and speed sensor' }],
+    gallery: [{ src: '/portifolio-w5/images/dc-motor-1.png', alt: 'Arduino Uno with motor driver, DC motor and speed sensor' }],
   },
 ]
 
