@@ -1,20 +1,18 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+  basePath: '/portfolio-w5',
+  trailingSlash: true,
+
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: 'avatars.githubusercontent.com' }],
-  },
-  async headers() {
-    return [
+    unoptimized: true,
+    remotePatterns: [
       {
-        source: '/(.*)',
-        headers: [
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-        ],
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
       },
-    ]
+    ],
   },
 }
 
