@@ -2,7 +2,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: '/portfolio-w5',
+  basePath: '/portifolio-w5',
   trailingSlash: true,
 
   images: {
